@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ─── */
+@theme {
+  /* Typography — Multi-font system */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-heading: 'Outfit', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+
+  /* Primary — BlueViolet (#63c → #8b4fe4) */
+  --color-primary-50: #f5f0ff;
+  --color-primary-100: #ede5ff;
+  --color-primary-200: #daccff;
+  --color-primary-300: #c0a3ff;
+  --color-primary-400: #a06eff;
+  --color-primary-500: #8b4fe4;
+  --color-primary-600: #6633cc;
+  --color-primary-700: #5829a8;
+  --color-primary-800: #49238a;
+  --color-primary-900: #3b1d6e;
+
+  /* Accent — Emerald */
+  --color-accent-50: #ecfdf5;
+  --color-accent-100: #d1fae5;
+  --color-accent-200: #a7f3d0;
+  --color-accent-300: #6ee7b7;
+  --color-accent-400: #34d399;
+  --color-accent-500: #10b981;
+  --color-accent-600: #059669;
+  --color-accent-700: #047857;
+  --color-accent-800: #065f46;
+  --color-accent-900: #064e3b;
+
+  /* Danger — Red */
+  --color-danger-50: #fef2f2;
+  --color-danger-100: #fee2e2;
+  --color-danger-200: #fecaca;
+  --color-danger-300: #fca5a5;
+  --color-danger-400: #f87171;
+  --color-danger-500: #ef4444;
+  --color-danger-600: #dc2626;
+  --color-danger-700: #b91c1c;
+  --color-danger-800: #991b1b;
+  --color-danger-900: #7f1d1d;
+
+  /* Warning — Amber */
+  --color-warning-50: #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-200: #fde68a;
+  --color-warning-300: #fcd34d;
+  --color-warning-400: #fbbf24;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+  --color-warning-700: #b45309;
+  --color-warning-800: #92400e;
+  --color-warning-900: #78350f;
+
+  /* Surface tokens (light mode defaults) */
+  --color-surface: #ffffff;
+  --color-surface-raised: #faf9fb;
+  --color-surface-overlay: #f3f2f6;
+  --color-surface-inset: #e8e6ed;
+
+  /* Border */
+  --color-border: #e8e6ed;
+  --color-border-strong: #d4d1dc;
+
+  /* Text */
+  --color-text-primary: #1a1625;
+  --color-text-secondary: #4a4458;
+  --color-text-muted: #8e889c;
+  --color-text-inverse: #ffffff;
+
+  /* Sidebar — Dark violet */
+  --color-sidebar: #1e1533;
+  --color-sidebar-foreground: #f5f0ff;
+  --color-sidebar-accent: #2d2048;
+
+  /* Shadows — with violet tint */
+  --shadow-sm: 0 1px 2px 0 rgb(102 51 204 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(102 51 204 / 0.08), 0 2px 4px -2px rgb(102 51 204 / 0.05);
+  --shadow-lg: 0 10px 15px -3px rgb(102 51 204 / 0.08), 0 4px 6px -4px rgb(102 51 204 / 0.04);
+  --shadow-xl: 0 20px 25px -5px rgb(102 51 204 / 0.1), 0 8px 10px -6px rgb(102 51 204 / 0.05);
+  --shadow-glow: 0 0 20px rgb(102 51 204 / 0.15);
+
+  /* Radii */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+
+  /* Transitions */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --animate-fade-in: fade-in 0.3s var(--ease-smooth) forwards;
+  --animate-slide-up: slide-up 0.4s var(--ease-spring) forwards;
+  --animate-slide-down: slide-down 0.3s var(--ease-smooth) forwards;
+  --animate-scale-in: scale-in 0.2s var(--ease-spring) forwards;
+  --animate-shimmer: shimmer 2s infinite;
+}
+
+/* ─── Keyframes ─── */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ─── Dark Mode Tokens ─── */
+.dark {
+  --color-surface: #110e1a;
+  --color-surface-raised: #1e1533;
+  --color-surface-overlay: #2d2048;
+  --color-surface-inset: #1e1533;
+
+  --color-border: #2d2048;
+  --color-border-strong: #3d3060;
+
+  --color-text-primary: #f5f0ff;
+  --color-text-secondary: #c0b3d4;
+  --color-text-muted: #6e6280;
+  --color-text-inverse: #110e1a;
+
+  --color-sidebar: #0d0a14;
+  --color-sidebar-foreground: #f5f0ff;
+  --color-sidebar-accent: #1e1533;
+}
+
+/* ─── Base Styles ─── */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-surface-raised);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s var(--ease-smooth), color 0.3s var(--ease-smooth);
+}
+
+/* ─── Typography classes ─── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+/* ─── Environment indicator strips ─── */
+body.staging {
+  border-top: 4px solid var(--color-warning-500);
+}
+
+body.test {
+  border-top: 4px solid var(--color-accent-500);
+}
+
+/* ─── Global transition defaults ─── */
+*,
+*::before,
+*::after {
+  border-color: var(--color-border);
+}
+
+/* ─── Focus ring utility ─── */
+:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+
+/* ─── Scrollbar styling ─── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
